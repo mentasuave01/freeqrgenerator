@@ -1,12 +1,15 @@
-# React + Vite
+# FreeQR
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A static QR code generator. Text, URLs and optional logos stay in the browser. Each 1200 × 1200 PNG encodes its content directly, so there is no redirect service or expiration date.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Bun 1.3 or newer.
 
-## Expanding the ESLint configuration
+- `bun install --frozen-lockfile` installs dependencies.
+- `bun run dev` opens a development server.
+- `bun run lint` checks the JavaScript.
+- `bun run build` bundles the HTML, CSS and JavaScript into `dist/`.
+- `bun run preview` serves the built page locally.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Test a download with a scanner before printing, especially when adding a logo. A linked page must remain available at the encoded URL.

@@ -1,1 +1,76 @@
-/* Reset default styles */
+:root {
+  --orange: #ec4917;
+  --muted: #696863;
+  --line: #e5e2da;
+  font: 100% Arial, sans-serif;
+  color: #191917;
+  background: #faf9f5;
+}
+* { box-sizing: border-box }
+body { margin: auto; min-height: 100dvh; display: flex; flex-direction: column }
+button, input { font: inherit; color: inherit; background: none; border: none; padding: 0 }
+a { color: inherit; text-decoration: none }
+button, a, input[type=file], input[type=radio] { cursor: pointer }
+:focus-visible, .upload:focus-within { outline: 3px solid #3266be; outline-offset: 4px }
+svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+header, nav, nav a, .brand, .privacy, .field, #colors, #download, .upload:not([hidden]) { display: flex; align-items: center }
+header { width: min(90%, 1140px); margin: 0 auto; padding: 32px 0; justify-content: space-between }
+.brand { font-size: 26px; letter-spacing: -1.4px; font-weight: 750; gap: 10px }
+.mark { width: 30px; height: 30px; stroke-linecap: butt }
+nav { gap: 28px; font-size: 15px; font-weight: 600 }
+nav a { gap: 8px }
+nav svg { fill: currentColor; stroke: none }
+nav button:hover, a:hover { color: #b93408 }
+main { margin: auto; width: min(92%, 900px); padding: 34px 0; text-align: center }
+h1 { margin: 0; font-size: clamp(2.2rem, 6.2vw, 5rem); letter-spacing: -.065em; line-height: 1.05 }
+em { position: relative; font: italic 1.06em/1 Georgia,serif; letter-spacing: -.06em; color: var(--orange) }
+em svg { position: absolute; bottom: -.07em; left: 1%; width: 101%; height: .18em }
+.intro { font-size: clamp(1rem, 1.7vw, 1.19rem); color: var(--muted); margin: 24px 0 40px; line-height: 1.5; text-wrap: balance }
+.tool { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--line); border-radius: 26px; background: white; box-shadow: 0 15px 38px #4430160a, 0 3px 6px #44301605 }
+section { display: grid; gap: 32px; padding: clamp(24px, 4vw, 48px); text-align: left; min-width: 0; align-content: center }
+label, legend { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 12px; padding: 0 }
+label span { color: var(--muted); font-weight: 400; font-size: 14px }
+.field { border: 1px solid #d8d6ce; border-radius: 12px; padding: 0 16px; gap: 12px }
+.field:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px #ff5a211f }
+.field svg { color: var(--muted); flex: none }
+#content { min-width: 0; flex: 1; height: 54px; outline: none }
+fieldset { padding: 0; border: 0; margin: 0; min-width: 0 }
+#colors { gap: clamp(10px, 1.25vw, 18px); padding: 3px; flex-wrap: wrap }
+[type=radio] { appearance: none; margin: 0; background: var(--ink); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center }
+[type=radio]:checked { box-shadow: 0 0 0 3px white, 0 0 0 5px var(--ink) }
+[type=radio]:checked::before { content: ''; width: 6px; height: 12px; border: solid white; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg) }
+.upload, #remove { position: relative; border: 1.5px dashed #ccc9c1; justify-content: center; background: #fcfbf9; border-radius: 12px; height: 80px; width: 100%; font-size: 14px; color: var(--muted) }
+.upload:hover, #remove:hover { border-color: var(--orange) }
+.upload svg { margin-right: 10px; color: #393835 }
+strong { color: #252420; margin-right: 4px }
+[type=file] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100% }
+aside { background: radial-gradient(#efcdb9 0.85px, transparent 1px) center/15px 15px #fff1e7; border-radius: 0 25px 25px 0; display: grid; justify-items: center; align-content: center; padding: 40px 20px; gap: 28px }
+.paper { width: min(100%, 242px); border-radius: 20px; background: white; box-shadow: 0 6px 18px #69290710, 0 1px 3px #69290713 }
+canvas { width: 100%; height: auto; display: block; aspect-ratio: 1; border-radius: inherit }
+#download { width: min(100%, 270px); justify-content: center; gap: 10px; background: #d83c08; color: white; font-weight: bold; font-size: 17px; border-radius: 13px; min-height: 56px; box-shadow: 0 4px 9px #ec51132b, inset 0 -2px 0 #99250030 }
+#download:hover { background: #cb380a }
+.privacy, footer { color: var(--muted); font-size: 14px; text-align: center }
+.privacy { justify-content: center; gap: 7px; margin: 24px 0 0 }
+.privacy svg { width: 17px }
+footer { padding: 30px 0 }
+footer b { color: var(--orange) }
+footer a { color: #34332e; font-weight: 600 }
+small:not(:empty) { display: block; margin-top: 10px; color: #b22a0b }
+article { width: min(90%, 430px); padding: 28px; border: 0; border-radius: 18px; line-height: 1.5 }
+article::backdrop { background: #19191760 }
+article button { float: right; font-size: 24px; width: 36px }
+h2 { margin: 0 }
+@media (max-width: 720px) {
+  header { padding: 22px 0 }
+  nav { gap: 18px; font-size: 14px }
+  nav span { display: none }
+  main { max-width: 490px; padding: 20px 0 }
+  .intro { margin: 16px 0 24px }
+  .tool { grid-template-columns: minmax(0,1fr) }
+  section { gap: 22px; padding: 26px 6% }
+  .upload, #remove { height: 58px }
+  aside { border-radius: 0 0 25px 25px; gap: 20px; padding: 25px 16px }
+  .paper { width: 190px }
+  #colors { justify-content: space-between }
+  [type=radio] { width: min(8vw,34px); height: min(8vw,34px) }
+}

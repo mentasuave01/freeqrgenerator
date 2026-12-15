@@ -1,13 +1,67 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><rect x='7' y='7' width='3' height='3'/><rect x='14' y='7' width='3' height='3'/><rect x='7' y='14' width='3' height='3'/><rect x='14' y='14' width='3' height='3'/><rect x='10' y='10' width='4' height='4'/></svg>" />
-    <title>Free QR Code Generator</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeQR — Free, permanent QR code generator</title>
+  <meta name="description" content="Make a free, permanent QR code from a link or text. Add a logo and download a PNG. No signup or tracking.">
+  <link rel="stylesheet" href="./src/index.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 30 30" aria-hidden="true" class="mark">
+        <path d="M2 2h10v10H2zM18 2h10v10H18zM2 18h10v10H2z" stroke-width="4"/>
+        <path stroke="#fa5826" stroke-width="5" d="M16 19h6m2 0h6m-14 8h6m2 0h6"/>
+      </svg>FreeQR
+    </div>
+    <nav>
+      <button popovertarget="help">How it works</button>
+      <a href="https://github.com/mentasuave01/freeqrgenerator" aria-label="View source on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg> <span>GitHub</span></a>
+    </nav>
+  </header>
+  <article popover id="help">
+    <button popovertarget="help" aria-label="Close">×</button>
+    <h2>How it works</h2>
+    <p>Paste a full URL (including https://) or enter text. Choose a color, add a logo if you like, then download the PNG. Test it with your phone before printing.</p>
+    <p>Your QR code stores the content directly. It never expires, has no scan limit and works independently of FreeQR. A linked page must stay online at the same address.</p>
+  </article>
+  <main>
+    <h1>Free QR codes, <em>forever.<svg viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 13Q65 -5 210 5Q231 8 207 9Q90 5 8 16Z"/></svg></em></h1>
+    <p class="intro">No sign-up. No fees. Your QR codes never expire.</p>
+    <div class="tool">
+      <section aria-label="QR code settings">
+        <div>
+          <label for="content">Link or text</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            <input id="content" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="error">
+          </div>
+          <small id="error" role="alert"></small>
+        </div>
+        <fieldset>
+          <legend>QR color</legend>
+          <div id="colors"></div>
+        </fieldset>
+        <div>
+          <label for="logo">Logo <span>(optional)</span></label>
+          <div class="upload">
+            <input type="file" id="logo" accept="image/png,image/jpeg,image/webp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+            <strong>Upload logo</strong> or drop it here
+          </div>
+          <button id="remove" hidden>Remove logo ×</button>
+          <small id="fileError" role="alert"></small>
+        </div>
+      </section>
+      <aside aria-label="QR code preview">
+        <div class="paper"><canvas width="1200" height="1200" aria-label="Example QR code"></canvas></div>
+        <button id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Download PNG</button>
+      </aside>
+    </div>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Generated privately on your device</p>
+  </main>
+  <footer>Made with <b>♥</b> by <a href="https://github.com/mentasuave01">mentasuave01</a></footer>
+</body>
 </html>
